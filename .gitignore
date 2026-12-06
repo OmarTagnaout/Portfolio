@@ -1,0 +1,16 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.cursor/
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Por si algún día usas Node o variables de entorno
+node_modules/
+.env
+
+CLAUDE.md

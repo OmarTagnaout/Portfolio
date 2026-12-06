@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-omar-tagnaout",
+  "version": "1.0.0",
+  "description": "Portfolio de Omar Tagnaout Serrano. Web estática: HTML, CSS y JavaScript puro.",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve . --listen 3000"
+  }
+}

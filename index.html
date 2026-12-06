@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO básico: título y descripción que salen en Google -->
+  <title>Omar Tagnaout Serrano · Desarrollador web</title>
+  <meta name="description" content="Portfolio de Omar Tagnaout Serrano, desarrollador web junior en Málaga. Estudiante de 2.º de DAW en CESUR, orientado al front-end. Disponible para prácticas y primer empleo.">
+  <meta name="author" content="Omar Tagnaout Serrano">
+  <meta name="theme-color" content="#0f0f10">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph: cómo se ve el enlace al compartirlo en LinkedIn, WhatsApp... -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Omar Tagnaout Serrano · Desarrollador web">
+  <meta property="og:description" content="Desarrollador web junior en Málaga, orientado al front-end. Disponible para prácticas y primer empleo.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <!-- [PENDIENTE] Cuando tengas la URL definitiva de GitHub Pages, pon aquí la ruta absoluta de la imagen
+       (por ejemplo https://omartagnaout.github.io/assets/img/og-image.png): LinkedIn solo acepta URLs completas. -->
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Precarga de la fuente de los títulos: así el navegador la pide antes de leer el CSS
+       y el nombre de la portada no "parpadea" al cambiar de fuente. -->
+  <link rel="preload" href="assets/fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Marca que hay JavaScript lo antes posible. El CSS solo pliega el menú móvil si existe
+       la clase .js; así, sin JavaScript, el menú sigue visible y usable. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Scripts con "defer": se descargan en paralelo y se ejecutan cuando el HTML ya está listo,
+       así no bloquean el pintado de la página. -->
+  <script src="js/main.js" defer></script>
+  <script src="js/inspector.js" defer></script>
+</head>
+
+<body>
+  <!-- Enlace para saltar el menú: lo primero que encuentra quien navega con teclado o lector de pantalla.
+       Está oculto hasta que recibe el foco con Tab. -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- =========================================================
+       CABECERA
+       ========================================================= -->
+  <header class="site-header" data-inspect
+          data-note="Cabecera fija con position: sticky. No necesita JavaScript para quedarse arriba, solo CSS.">
+    <div class="container site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Omar Tagnaout Serrano, volver al inicio">
+        OT<span class="logo__bar" aria-hidden="true">/</span>S
+      </a>
+
+      <!-- Botón del menú móvil. aria-expanded le dice al lector de pantalla si el menú está abierto. -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-toggle__label">Menú</span>
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Principal" data-inspect
+           data-note="<nav> con aria-label: el lector de pantalla lo anuncia como 'navegación principal'. En móvil se pliega con un botón que actualiza aria-expanded.">
+        <ul class="site-nav__list">
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#tecnologias">Tecnologías</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Interruptor del modo inspector. Empieza oculto (hidden) y lo muestra el JS:
+           si el JavaScript falla o está desactivado, no aparece un botón que no hace nada. -->
+      <button class="inspector-toggle" type="button" aria-pressed="false" hidden
+              title="Modo inspector (tecla I)">
+        <span aria-hidden="true">&lt;/&gt;</span>
+        <span class="inspector-toggle__text">Inspector</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- =========================================================
+         PRESENTACIÓN (HERO)
+         ========================================================= -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title" data-inspect
+             data-note="La franja roja diagonal es un div decorativo con clip-path, inspirado en mi banner de LinkedIn. Lleva aria-hidden para que el lector de pantalla lo ignore.">
+      <!-- Elementos puramente decorativos: aria-hidden para que no los lea un lector de pantalla -->
+      <div class="hero__slash" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="tag-pill">Desarrollador web</p>
+
+          <h1 class="hero__title" id="hero-title" data-inspect
+              data-note="El único <h1> de la página. Uso la fuente Anton alojada en el propio sitio (18 KB) con font-display: swap, así el texto se ve aunque la fuente aún no haya cargado.">
+            <span class="hero__name">Omar</span>
+            <span class="hero__name hero__name--surname">Tagnaout</span>
+            <span class="hero__name hero__name--surname">Serrano</span>
+            <!-- La estrella del banner, dibujada en SVG: pesa unos bytes y se ve nítida a cualquier tamaño -->
+            <svg class="hero__spark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44 Z"/>
+            </svg>
+          </h1>
+
+          <p class="hero__stack" aria-label="Tecnologías: HTML, CSS, JavaScript, PHP, Node.js y Java">
+            HTML5 + CSS3 + JS + PHP + NODE + JAVA
+          </p>
+
+          <p class="hero__lead">
+            Desarrollador web junior en Málaga, especializado en front-end. Estudio 2.º de DAW
+            en CESUR y cuento con experiencia previa en el sector jurídico que aporta rigor
+            y capacidad de análisis a mi forma de trabajar.
+          </p>
+
+          <p class="status">
+            <span class="status__dot" aria-hidden="true"></span>
+            Disponible para prácticas y primer empleo en el sector.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn--ghost" href="assets/cv/Omar_Tagnaout_Serrano_CV.pdf" download>
+              Descargar CV <span class="btn__meta">PDF · 110 KB</span>
+            </a>
+          </div>
+
+          <!-- Pista del modo inspector. La muestra el JS solo en pantallas con teclado físico. -->
+          <p class="hero__hint" hidden>
+            Pulsa <kbd>I</kbd> para ver cómo está hecha esta web por dentro.
+          </p>
+        </div>
+
+        <figure class="hero__photo" data-inspect
+                data-note="La foto lleva width y height en el HTML: el navegador reserva el hueco antes de descargarla y la página no da saltos (CLS). El círculo es border-radius + object-fit: cover.">
+          <img src="assets/img/omar.jpg" width="276" height="345"
+               alt="Retrato de Omar Tagnaout Serrano sonriendo, con barba y camiseta negra.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROYECTOS
+         ========================================================= -->
+    <section class="section" id="proyectos" aria-labelledby="proyectos-title" data-inspect
+             data-note="Cada sección es un <section> con aria-labelledby apuntando a su título. Así el lector de pantalla la anuncia por su nombre.">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__index" aria-hidden="true">01</p>
+          <h2 class="section__title" id="proyectos-title">Proyectos</h2>
+        </header>
+
+        <!-- Cada proyecto es un <article>: es contenido con sentido propio.
+             Para añadir otro proyecto, copia este bloque entero y cambia los textos. -->
+        <article class="project" data-inspect
+                 data-note="Tarjeta en CSS Grid: dos columnas en escritorio y una en móvil, cambiando solo grid-template-columns en una media query. La captura lleva loading='lazy': no se descarga hasta que te acercas a ella.">
+          <!-- Marco tipo navegador para la captura del proyecto -->
+          <figure class="project__media">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-bar__url">gamecollection-x2lk.onrender.com</span>
+            </div>
+            <!-- loading="lazy": la imagen está más abajo de la portada, así que no hace falta
+                 descargarla hasta que el usuario se acerque. width/height evitan saltos al cargar. -->
+            <img src="assets/img/gamecollection.jpg" width="1280" height="603" loading="lazy"
+                 alt="Portada de GameCollection: titular «Tu colección, ordenada como tú quieras», botones de iniciar sesión y contacto, y la carátula de un juego destacado.">
+          </figure>
+
+          <div class="project__body">
+            <p class="project__kicker">Aplicación web · Proyecto de clase · En desarrollo</p>
+            <h3 class="project__title">GameCollection</h3>
+            <p class="project__desc">
+              Aplicación web para gestionar colecciones de videojuegos. El servidor está hecho con
+              Node.js y Express, y las vistas se generan con plantillas EJS. Está desplegada en Render.
+            </p>
+
+            <ul class="tech-tags" aria-label="Tecnologías usadas">
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>EJS</li>
+              <li>express-session</li>
+              <li>CSS nativo con anidamiento</li>
+              <li>Render</li>
+            </ul>
+
+            <h4 class="project__subtitle">Qué hace</h4>
+            <ul class="project__list">
+              <li>Navegación entre las páginas de inicio, inicio de sesión y contacto, renderizadas desde el servidor con EJS y con una página de error 404 personalizada.</li>
+            </ul>
+
+            <!-- Lo que sigue está terminado en local pero aún no subido a GitHub ni a Render:
+                 se indica para que nadie lo busque en la demo y no lo encuentre. -->
+            <h4 class="project__subtitle">En desarrollo (aún no publicado)</h4>
+            <ul class="project__list">
+              <li>Inicio de sesión con sesiones de Express: cada usuario ve solo sus copias, con su formato (físico o digital) y su estado.</li>
+              <li>Ficha pública de cada juego y detalle privado de las copias del usuario.</li>
+              <li>Datos en archivos JSON, leídos siempre a través de un único módulo de acceso a datos.</li>
+            </ul>
+
+            <h4 class="project__subtitle">Lo que aprendí</h4>
+            <ul class="project__list">
+              <li>Organicé el CSS por componentes con anidamiento nativo y variables, y cuidé la accesibilidad de la navegación marcando la página activa con <code>aria-current</code>.</li>
+              <li>Protegí las rutas privadas con un middleware propio que redirige al login si no hay sesión.</li>
+              <li>Si alguien pide un juego del que no tiene copias, respondo con un 404 y no con un 403, para no revelar qué tienen otros usuarios.</li>
+              <li>Tras enviar un formulario por POST siempre redirijo en lugar de renderizar, para que al recargar no se reenvíe.</li>
+              <li>Desplegué la aplicación en Render y la dejé publicada y accesible desde internet.</li>
+              <li>Trabajé en equipo con Git y GitHub, repartiendo tareas a partir de las historias de usuario.</li>
+            </ul>
+
+            <div class="project__links">
+              <a class="btn btn--primary" href="https://gamecollection-x2lk.onrender.com/"
+                 target="_blank" rel="noopener noreferrer">
+                Ver demo <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/OmarTagnaout/GameCollection"
+                 target="_blank" rel="noopener noreferrer">
+                Ver código <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+            <p class="project__note">
+              La demo está en un servidor gratuito: la primera carga puede tardar unos segundos mientras arranca.
+            </p>
+          </div>
+        </article>
+
+        <p class="more-link">
+          <a href="https://github.com/OmarTagnaout" target="_blank" rel="noopener noreferrer">
+            Más código en mi GitHub <span aria-hidden="true">→</span>
+            <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TECNOLOGÍAS
+         ========================================================= -->
+    <section class="section" id="tecnologias" aria-labelledby="tecnologias-title" data-inspect
+             data-note="Sin barras de porcentaje: un '80 % en JavaScript' no significa nada. Prefiero decir dónde he usado cada cosa.">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__index" aria-hidden="true">02</p>
+          <h2 class="section__title" id="tecnologias-title">Tecnologías</h2>
+        </header>
+
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h3 class="stack-group__title">Front-end</h3>
+            <ul class="stack-group__list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>EJS</li>
+            </ul>
+           
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-group__title">Back-end</h3>
+            <ul class="stack-group__list">
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>PHP</li>
+              <li>Java</li>
+            </ul>
+           
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-group__title">Bases de datos</h3>
+            <ul class="stack-group__list">
+              <li>MySQL</li>
+              <li>MongoDB</li>
+            </ul>
+           
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-group__title">Web y herramientas</h3>
+            <ul class="stack-group__list">
+              <li>WordPress</li>
+              <li>SEO on-page</li>
+              <li>Git</li>
+              <li>GitHub</li>
+            </ul>
+           
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SOBRE MÍ
+         ========================================================= -->
+    <section class="section" id="sobre-mi" aria-labelledby="sobre-mi-title" data-inspect
+             data-note="Formación y experiencia van separadas, cada una en su lista ordenada <ol> de más reciente a más antigua. Las fechas usan <time datetime>: legibles para personas y para máquinas.">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__index" aria-hidden="true">03</p>
+          <h2 class="section__title" id="sobre-mi-title">Sobre mí</h2>
+        </header>
+
+        <div class="about">
+          <div class="about__text">
+            <p class="about__lead">
+              Antes de programar estudié Derecho. Ahora construyo webs, y sigo aplicando
+              lo mismo: orden, precisión y pensar en quién va a usarlo.
+            </p>
+            <p>
+              Soy graduado en Derecho y estudié el Máster de Acceso a la Abogacía por la Universidad de Málaga.
+              Tengo experiencia en la gestión de notificaciones legales y en la administración de una clínica, todo ello me ha servido para desarrollar capacidades aplicables y útiles en este sector: protección de datos, trato con el cliente
+              y resolución de incidencias.
+            </p>
+            <p>
+              Actualmente estudio 2.º de Desarrollo de Aplicaciones Web en CESUR Málaga Este y he realizado prácticas como
+              desarrollador front-end en ASYSTEM, manteniendo webs con WordPress, gestionando plugins
+              y temas, optimizando el SEO on-page y preparando imágenes para la web.
+            </p>
+            <p>
+              En el sector jurídico aprendí a estructurar temas complejos. A través de la programación
+              encontré la forma de resolver problemas y de ver el resultado al momento.
+            </p>
+
+            <dl class="facts">
+              <div><dt>Ubicación</dt><dd>Málaga</dd></div>
+              <div><dt>Idiomas</dt><dd>Español nativo · Inglés B2</dd></div>
+              <div><dt>Disponibilidad</dt><dd>Inmediata</dd></div>
+              <div><dt>Otros</dt><dd>Carné B y vehículo propio</dd></div>
+            </dl>
+
+            <a class="btn btn--ghost" href="assets/cv/Omar_Tagnaout_Serrano_CV.pdf" download>
+              Descargar CV <span class="btn__meta">PDF · 110 KB</span>
+            </a>
+          </div>
+
+          <!-- Trayectoria en dos listas separadas: formación y experiencia.
+               Cada una ordenada de lo más reciente a lo más antiguo. -->
+          <div class="about__timeline">
+            <h3 class="timeline-title">Formación</h3>
+            <ol class="timeline">
+              <li class="timeline__item">
+                <p class="timeline__date"><time datetime="2025">2025</time> – <time datetime="2027">2027</time></p>
+                <p class="timeline__role">Técnico Superior en Desarrollo de Aplicaciones Web</p>
+                <p class="timeline__place">CESUR Málaga Este</p>
+              </li>
+              <li class="timeline__item">
+                <p class="timeline__date"><time datetime="2020">2020</time> – <time datetime="2023">2023</time></p>
+                <p class="timeline__role">Máster de Acceso a la Abogacía</p>
+                <p class="timeline__place">Universidad de Málaga</p>
+              </li>
+              <li class="timeline__item">
+                <p class="timeline__date"><time datetime="2015">2015</time> – <time datetime="2020">2020</time></p>
+                <p class="timeline__role">Grado en Derecho</p>
+                <p class="timeline__place">Universidad de Málaga</p>
+              </li>
+            </ol>
+
+            <h3 class="timeline-title">Experiencia</h3>
+            <ol class="timeline">
+              <li class="timeline__item">
+                <p class="timeline__date"><time datetime="2026">2026</time></p>
+                <p class="timeline__role">Desarrollador Front-End</p>
+                <p class="timeline__place">ASYSTEM S.L.</p>
+              </li>
+              <li class="timeline__item">
+                <p class="timeline__date"><time datetime="2023">2023</time> – <time datetime="2025">2025</time></p>
+                <p class="timeline__role">Administrativo</p>
+                <p class="timeline__place">Clínicas The Test</p>
+              </li>
+              <li class="timeline__item">
+                <p class="timeline__date"><time datetime="2022">2022</time> – <time datetime="2023">2023</time></p>
+                <p class="timeline__role">Notificador legal</p>
+                <p class="timeline__place">Bukit BPO</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACTO
+         ========================================================= -->
+    <section class="section section--contact" id="contacto" aria-labelledby="contacto-title" data-inspect
+             data-note="Sin formulario: GitHub Pages solo sirve archivos estáticos y no puede procesar envíos. Un enlace mailto y un botón de copiar funcionan siempre.">
+      <!-- Guiño al fragmento de código de mi banner de LinkedIn. Decorativo. -->
+      <pre class="contact__code" aria-hidden="true">&lt;div class="contacto"&gt;
+  &lt;a href="mailto:…"&gt;
+&lt;/div&gt;</pre>
+
+      <div class="container">
+        <header class="section__header">
+          <p class="section__index" aria-hidden="true">04</p>
+          <h2 class="section__title" id="contacto-title">Contacto</h2>
+        </header>
+
+        <p class="contact__intro">
+          ¿Buscas a alguien para prácticas o un primer puesto junior? ¡No dudes en escribirme!
+        </p>
+
+        <div class="contact__email" data-inspect
+             data-note="El botón usa la API navigator.clipboard. El aviso de 'copiado' está en una región aria-live, así también lo oye quien usa lector de pantalla.">
+          <a class="contact__email-link" href="mailto:omartgserrano@gmail.com">omartgserrano@gmail.com</a>
+          <button class="btn btn--small copy-btn" type="button" data-copy="omartgserrano@gmail.com" hidden>
+            Copiar
+          </button>
+          <!-- Región "viva": cuando el JS escribe aquí, el lector de pantalla lo anuncia -->
+          <p class="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <ul class="contact__links">
+          <li>
+            <a href="https://github.com/OmarTagnaout" target="_blank" rel="noopener noreferrer">
+              <span class="contact__label">GitHub</span>
+              <span class="contact__handle">/OmarTagnaout</span>
+              <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/omar-tagnaout-serrano" target="_blank" rel="noopener noreferrer">
+              <span class="contact__label">LinkedIn</span>
+              <span class="contact__handle">/in/omar-tagnaout-serrano</span>
+              <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="assets/cv/Omar_Tagnaout_Serrano_CV.pdf" download>
+              <span class="contact__label">Currículum</span>
+              <span class="contact__handle">PDF · 110 KB</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PIE
+       ========================================================= -->
+  <footer class="site-footer" data-inspect
+          data-note="El año del copyright lo pone JavaScript con new Date().getFullYear(), así no hay que actualizarlo a mano cada enero.">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> Omar Tagnaout Serrano</p>
+      
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODO INSPECTOR (lo controla js/inspector.js)
+       ========================================================= -->
+  <!-- Caja que se dibuja encima del elemento inspeccionado (como en las DevTools). Solo visual. -->
+  <div class="inspector-box" aria-hidden="true" hidden>
+    <span class="inspector-box__tag"></span>
+  </div>
+
+  <!-- Panel con la explicación. Es una región con nombre para que se pueda encontrar con lector de pantalla. -->
+  <aside class="inspector-panel" aria-label="Panel del modo inspector" hidden>
+    <div class="inspector-panel__head">
+      <p class="inspector-panel__title"><span aria-hidden="true">&lt;/&gt;</span> Modo inspector</p>
+      <button class="inspector-panel__close" type="button" aria-label="Cerrar el modo inspector">Esc</button>
+    </div>
+    <p class="inspector-panel__selector">Pasa el ratón o navega con Tab por la página.</p>
+    <dl class="inspector-panel__props">
+      <div><dt>Tamaño</dt><dd data-prop="size">—</dd></div>
+      <div><dt>Fuente</dt><dd data-prop="font">—</dd></div>
+      <div><dt>Color</dt><dd data-prop="color">—</dd></div>
+    </dl>
+    <p class="inspector-panel__note" aria-live="polite">
+      Esta es la página por dentro. Cada parte marcada explica por qué está hecha así.
+    </p>
+  </aside>
+</body>
+</html>
